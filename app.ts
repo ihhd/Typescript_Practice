@@ -56,70 +56,119 @@ let randomVar;
 // in this case, though we have assigned as null, still it's type is any, because null is treated as nothing
 let nullVar = null;
 
-
-function returnNothing() : void {}
-function returnNumber() : number {return 20}
-function returnString() : string { return ""}
-const returnNumberArrow : unknown = (val: number) => {return val};
-
+function returnNothing(): void {}
+function returnNumber(): number {
+  return 20;
+}
+function returnString(): string {
+  return "";
+}
+const returnNumberArrow: unknown = (val: number) => {
+  return val;
+};
 
 interface User {
-    name:string;
-    age:number;
-    gender:string;
+  name: string;
+  age: number;
+  gender: string;
 }
 
-function abcd({name, age, gender}: User) {
-    console.log(name, age, gender);
+function abcd({ name, age, gender }: User) {
+  console.log(name, age, gender);
 }
-abcd({name: "Hello", age: 22, gender:"male"})
+abcd({ name: "Hello", age: 22, gender: "male" });
 
 interface User2 {
-    name:string;
-    age:number;
-    gender?:string;
+  name: string;
+  age: number;
+  gender?: string;
 }
 
-function abcd1({name, age}: User2) {
-    console.log(name, age);
+function abcd1({ name, age }: User2) {
+  console.log(name, age);
 }
-abcd1({name: "Hellosss", age: 21})
+abcd1({ name: "Hellosss", age: 21 });
 
 interface RandomUser {
-    name: string;
-    age?:string;
-    email?: string;
-    pass?: string;
+  name: string;
+  age?: string;
+  email?: string;
+  pass?: string;
 }
 
 interface Admin extends RandomUser {
-    admin : string;
+  admin: string;
 }
 
-function abcdPractice(obj:Admin) {
-    // all props of RandomUser + Admin accesible
-    console.log(obj.name);
+function abcdPractice(obj: Admin) {
+  // all props of RandomUser + Admin accesible
+  console.log(obj.name);
 }
-abcdPractice({name: 'mannnn', admin: "yoooo"})
+abcdPractice({ name: "mannnn", admin: "yoooo" });
 
 // type aliases
 type sankhya = number;
-let c : sankhya = 10;
+let c: sankhya = 10;
 
 type users = {
-    name:string;
-    age:number;
-}
-const userDetail : users={name:"hellllo",age: 44};
+  name: string;
+  age: number;
+};
+const userDetail: users = { name: "hellllo", age: 44 };
 
 // Classes and Objs
 class UserDemo {
-    constructor(public _name: string, public _age: number) {
-    }
-    get name(){
-        return this._name;
-    }
-    set name(val:string){
-        this._name = val;
-    }
+  constructor(
+    public _name: string,
+    public _age: number,
+  ) {}
+  get name() {
+    return this._name;
+  }
+  set name(val: string) {
+    this._name = val;
+  }
 }
+let userDemo1 = new UserDemo("Hellloo", 22);
+console.log(userDemo1.name);
+console.log((userDemo1.name = "harsh"));
+
+class Car {
+  constructor(
+    public _model: string,
+    private _price: number,
+    protected _yearOfManuf: number,
+  ) {}
+
+  get model() {
+    return this._model;
+  }
+  set model(val: string) {
+    this._model = val;
+  }
+
+  get price() {
+    return this._price;
+  }
+  set price(val: number) {
+    this._price = val;
+  }
+
+  get yearOfManu() {
+    return this._yearOfManuf;
+  }
+  set yearofManu(val: number) {
+    this._yearOfManuf = val;
+  }
+}
+
+// static
+// we can access the props and methods of class w/o creating the instance of a class
+class Static {
+  public static age = 10;
+  static getRandomNumber() {
+    return Math.random();
+  }
+}
+console.log(Static.age);
+console.log(Static.getRandomNumber());

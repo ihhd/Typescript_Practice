@@ -45,9 +45,15 @@ let randomVar;
 // in this case, though we have assigned as null, still it's type is any, because null is treated as nothing
 let nullVar = null;
 function returnNothing() { }
-function returnNumber() { return 20; }
-function returnString() { return ""; }
-const returnNumberArrow = (val) => { return val; };
+function returnNumber() {
+    return 20;
+}
+function returnString() {
+    return "";
+}
+const returnNumberArrow = (val) => {
+    return val;
+};
 function abcd({ name, age, gender }) {
     console.log(name, age, gender);
 }
@@ -60,7 +66,7 @@ function abcdPractice(obj) {
     // all props of RandomUser + Admin accesible
     console.log(obj.name);
 }
-abcdPractice({ name: 'mannnn', admin: "yoooo" });
+abcdPractice({ name: "mannnn", admin: "yoooo" });
 let c = 10;
 const userDetail = { name: "hellllo", age: 44 };
 // Classes and Objs
@@ -78,3 +84,44 @@ class UserDemo {
         this._name = val;
     }
 }
+let userDemo1 = new UserDemo("Hellloo", 22);
+console.log(userDemo1.name);
+console.log((userDemo1.name = "harsh"));
+class Car {
+    _model;
+    _price;
+    _yearOfManuf;
+    constructor(_model, _price, _yearOfManuf) {
+        this._model = _model;
+        this._price = _price;
+        this._yearOfManuf = _yearOfManuf;
+    }
+    get model() {
+        return this._model;
+    }
+    set model(val) {
+        this._model = val;
+    }
+    get price() {
+        return this._price;
+    }
+    set price(val) {
+        this._price = val;
+    }
+    get yearOfManu() {
+        return this._yearOfManuf;
+    }
+    set yearofManu(val) {
+        this._yearOfManuf = val;
+    }
+}
+// static
+// we can access the props and methods of class w/o creating the instance of a class
+class Static {
+    static age = 10;
+    static getRandomNumber() {
+        return Math.random();
+    }
+}
+console.log(Static.age);
+console.log(Static.getRandomNumber());
